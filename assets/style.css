@@ -36,7 +36,8 @@ body {
   font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 a { color: var(--accent); }
-img { max-width: 100%; }
+/* height: auto garde les proportions quand la largeur est réduite (les images portent width/height). */
+img { max-width: 100%; height: auto; }
 
 .page { max-width: 780px; margin: 0 auto; padding: 16px 18px 48px; }
 
@@ -134,7 +135,7 @@ ul.points li { margin-bottom: 8px; }
 .galerie {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 62%;
+  grid-auto-columns: 75%;
   gap: 14px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -147,6 +148,8 @@ ul.points li { margin-bottom: 8px; }
 .galerie img {
   display: block;
   width: 100%;
+  height: auto;
+  aspect-ratio: 540 / 1087;
   border-radius: 14px;
   border: 1px solid var(--bord);
   background: var(--carte);
