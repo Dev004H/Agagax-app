@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installer une appli sur Android</title>
+  <meta name="description" content="Préparer son téléphone Android pour installer une application qui ne vient pas du Play Store.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="page">
+
+  <nav class="fil"><a href="../">← Des trucs et des machins applicatifs</a></nav>
+
+  <h1>Installer une appli sur Android</h1>
+  <p>Les applis de ce site ne viennent pas du Play Store : on les télécharge directement. La première fois, Android demande donc votre accord et affiche quelques avertissements. C'est normal. Comptez cinq minutes.</p>
+
+  <div class="note">
+    <p>Les écrans varient selon la marque du téléphone (Samsung, Xiaomi, Honor, Google Pixel…) et la version d'Android. Si un intitulé ne correspond pas exactement, cherchez le plus ressemblant.</p>
+  </div>
+
+  <h2>Avant de commencer</h2>
+  <div class="carte">
+    <h3>Vérifier la version d'Android</h3>
+    <p>Chaque appli indique la version minimale dont elle a besoin. Pour connaître la vôtre : <span class="ecran">Paramètres</span> → <span class="ecran">À propos du téléphone</span>, puis la ligne <span class="ecran">Version d'Android</span> (parfois dans <span class="ecran">Informations sur le logiciel</span>).</p>
+  </div>
+  <div class="carte">
+    <h3>Téléphone Samsung : le « Blocage automatique »</h3>
+    <p>Sur les Samsung récents, une protection empêche toute installation en dehors du Play Store et du Galaxy Store. Désactivez-la le temps de l'installation : <span class="ecran">Paramètres</span> → <span class="ecran">Sécurité et confidentialité</span> → <span class="ecran">Blocage automatique</span> → désactiver. Vous pourrez la réactiver ensuite (il faudra la désactiver de nouveau pour chaque mise à jour).</p>
+  </div>
+
+  <h2>Installer l'appli</h2>
+  <ol class="etapes">
+    <li>
+      <h3>Télécharger</h3>
+      <p>Sur la page de l'appli, touchez le bouton <span class="ecran">Télécharger</span>, de préférence depuis <strong>Chrome</strong>.</p>
+      <p>Chrome peut prévenir que <em>ce type de fichier peut endommager votre appareil</em> : touchez <span class="ecran">Télécharger quand même</span>. Le fichier vient de github.com, le site qui héberge ces applis.</p>
+    </li>
+    <li>
+      <h3>Ouvrir le fichier</h3>
+      <p>Quand le téléchargement est terminé, touchez <span class="ecran">Ouvrir</span> dans le bandeau en bas de l'écran ou dans la notification.</p>
+      <p>Si vous l'avez manqué : ouvrez l'appli <span class="ecran">Fichiers</span> (ou <span class="ecran">Mes fichiers</span>), puis <span class="ecran">Téléchargements</span>, et touchez le fichier qui se termine par <strong>.apk</strong>.</p>
+    </li>
+    <li>
+      <h3>Autoriser l'installation (la première fois seulement)</h3>
+      <p>Android répond que, <em>pour votre sécurité, votre téléphone n'est pas autorisé à installer des applis inconnues provenant de cette source</em>. Touchez <span class="ecran">Paramètres</span>, activez <span class="ecran">Autoriser cette source</span>, puis revenez en arrière avec le geste ou le bouton Retour.</p>
+    </li>
+    <li>
+      <h3>Installer</h3>
+      <p>Touchez <span class="ecran">Installer</span>.</p>
+      <p>Google Play Protect peut afficher <em>appli inconnue</em> ou <em>appli bloquée</em> : touchez <span class="ecran">Plus de détails</span>, puis <span class="ecran">Installer quand même</span>. S'il propose d'envoyer l'appli pour analyse, vous pouvez accepter ou refuser, cela ne change rien.</p>
+      <p>Sur certains Xiaomi, une analyse de sécurité se lance : laissez-la finir, puis choisissez de continuer l'installation.</p>
+    </li>
+    <li>
+      <h3>C'est installé</h3>
+      <p>Touchez <span class="ecran">Ouvrir</span>, ou retrouvez l'icône de l'appli avec les autres. Vous pouvez supprimer le fichier .apk des Téléchargements, il ne sert plus.</p>
+    </li>
+  </ol>
+
+  <h2>Après l'installation (facultatif)</h2>
+  <div class="carte">
+    <h3>Retirer l'autorisation donnée à Chrome</h3>
+    <p>Par prudence, vous pouvez retirer l'autorisation de l'étape 3 : dans <span class="ecran">Paramètres</span>, tapez <strong>inconnues</strong> dans la recherche, ouvrez <span class="ecran">Installer des applis inconnues</span>, touchez <span class="ecran">Chrome</span> et désactivez l'autorisation. Il faudra la redonner à la prochaine mise à jour.</p>
+  </div>
+
+  <h2>Mettre à jour une appli</h2>
+  <div class="carte">
+    <p>Quand une nouvelle version sort, retournez sur la page de l'appli et refaites les étapes 1 à 4. Android demande s'il faut <em>installer une mise à jour de cette appli</em> : touchez <span class="ecran">Installer</span>.</p>
+    <p>Vos réglages et vos favoris sont conservés : inutile de désinstaller l'ancienne version.</p>
+  </div>
+
+  <h2>En cas de problème</h2>
+  <div class="carte">
+    <h3>« Application non installée » ou « conflit avec un package existant »</h3>
+    <p>Une ancienne version de l'appli, installée autrement, est déjà sur le téléphone. Désinstallez-la (appui long sur son icône → <span class="ecran">Désinstaller</span>), puis recommencez l'installation.</p>
+  </div>
+  <div class="carte">
+    <h3>« Erreur d'analyse du package »</h3>
+    <p>Le fichier est incomplet, ou la version d'Android est trop ancienne pour cette appli. Supprimez le fichier, retéléchargez-le, et vérifiez la version minimale indiquée sur la page de l'appli.</p>
+  </div>
+  <div class="carte">
+    <h3>Rien ne se passe en touchant le fichier</h3>
+    <p>Ouvrez-le depuis l'appli <span class="ecran">Fichiers</span> (étape 2) plutôt que depuis le navigateur.</p>
+  </div>
+  <div class="carte">
+    <h3>Le bouton « Installer » est grisé ou ne répond pas</h3>
+    <p>Une autre appli dessine peut-être par-dessus l'écran (filtre de lumière bleue, bulle de messagerie…). Fermez-la, puis réessayez.</p>
+  </div>
+
+  <h2>Et sur iPhone ?</h2>
+  <div class="carte">
+    <p>Les applis de ce site sont faites pour Android uniquement : un iPhone ne peut pas les installer.</p>
+  </div>
+
+  <footer>Des trucs et des machins applicatifs</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,169 @@
+/* Feuille de style commune à toutes les pages du site. */
+:root {
+  --fond: #f6f7f7;
+  --carte: #ffffff;
+  --texte: #1d2321;
+  --doux: #5b6663;
+  --bord: #dfe4e2;
+  --accent: #00796b;
+  --accent-texte: #ffffff;
+  --accent-pale: #e0f2ef;
+  --alerte: #fff6e0;
+  --alerte-bord: #e8c35a;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #161a19;
+    --carte: #1f2524;
+    --texte: #e7ecea;
+    --doux: #a3afab;
+    --bord: #2f3836;
+    --accent: #4db6ac;
+    --accent-texte: #0f1514;
+    --accent-pale: #1d3330;
+    --alerte: #2e2817;
+    --alerte-bord: #8a7330;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--accent); }
+img { max-width: 100%; }
+
+.page { max-width: 780px; margin: 0 auto; padding: 16px 18px 48px; }
+
+/* Fil d'Ariane */
+.fil { font-size: 15px; color: var(--doux); margin-bottom: 18px; }
+.fil a { text-decoration: none; }
+
+/* En-tête d'une page */
+.entete { display: flex; align-items: center; gap: 16px; margin: 8px 0 20px; }
+.entete img { width: 72px; height: 72px; border-radius: 18px; flex: none; }
+.entete h1 { margin: 0; font-size: 30px; line-height: 1.15; }
+.entete p { margin: 4px 0 0; color: var(--doux); }
+
+h1 { font-size: 30px; line-height: 1.2; margin: 8px 0 12px; }
+h2 { font-size: 22px; margin: 36px 0 12px; }
+h3 { font-size: 18px; margin: 0 0 6px; }
+p { margin: 0 0 12px; }
+
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--bord);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin: 0 0 14px;
+}
+
+/* Liste des applications (accueil) */
+.appli { display: flex; gap: 16px; align-items: flex-start; text-decoration: none; color: inherit; }
+.appli img { width: 64px; height: 64px; border-radius: 16px; flex: none; }
+.appli p { color: var(--doux); margin: 0 0 6px; }
+.appli .lien { color: var(--accent); font-weight: 600; }
+
+/* Bouton de téléchargement */
+.telecharger {
+  display: block;
+  text-align: center;
+  background: var(--accent);
+  color: var(--accent-texte);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 20px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  margin: 0 0 10px;
+}
+.telecharger:active { transform: translateY(1px); }
+.sous-bouton { text-align: center; color: var(--doux); font-size: 15px; margin: 0; }
+
+/* Étapes numérotées */
+ol.etapes { list-style: none; counter-reset: etape; padding: 0; margin: 0; }
+ol.etapes > li {
+  counter-increment: etape;
+  position: relative;
+  background: var(--carte);
+  border: 1px solid var(--bord);
+  border-radius: 14px;
+  padding: 16px 18px 14px 62px;
+  margin: 0 0 14px;
+}
+ol.etapes > li::before {
+  content: counter(etape);
+  position: absolute;
+  left: 16px; top: 15px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-texte);
+  font-weight: 700;
+  display: grid; place-items: center;
+}
+ol.etapes p:last-child, .carte p:last-child { margin-bottom: 0; }
+
+/* Libellés tels qu'ils apparaissent à l'écran */
+.ecran {
+  font-weight: 600;
+  background: var(--accent-pale);
+  border-radius: 6px;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+.note {
+  background: var(--alerte);
+  border: 1px solid var(--alerte-bord);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin: 0 0 14px;
+}
+.note p:last-child { margin-bottom: 0; }
+
+ul.points { padding-left: 22px; margin: 0 0 12px; }
+ul.points li { margin-bottom: 8px; }
+
+/* Galerie de captures d'écran : défilement horizontal sur téléphone, grille sur ordinateur */
+.galerie {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 62%;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 2px 2px 12px;
+  margin: 0 -18px;
+  padding-left: 18px;
+  padding-right: 18px;
+}
+.galerie figure { margin: 0; scroll-snap-align: start; }
+.galerie img {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--bord);
+  background: var(--carte);
+}
+.galerie figcaption { font-size: 15px; color: var(--doux); margin-top: 8px; line-height: 1.4; }
+.galerie figcaption strong { color: var(--texte); display: block; }
+@media (min-width: 720px) {
+  .galerie {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-columns: auto;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.nouveautes { white-space: pre-line; }
+
+footer { margin-top: 40px; color: var(--doux); font-size: 14px; text-align: center; }
