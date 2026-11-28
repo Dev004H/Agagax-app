@@ -7,6 +7,7 @@ Applications faites maison, à installer sur Android.
 | Appli | Page | Téléchargement direct |
 |---|---|---|
 | AgaTV – programme TV | [Voir](https://dev004h.github.io/Agagax-app/agatv/) | [AgaTV.apk](https://github.com/Dev004H/Agagax-app/releases/download/agatv/AgaTV.apk) |
+| AgaScan – que contient ce produit, et qui le fabrique ? | [Voir](https://dev004h.github.io/Agagax-app/agascan/) | [AgaScan.apk](https://github.com/Dev004H/Agagax-app/releases/download/agascan/AgaScan.apk) |
 
 Première installation : [préparer son téléphone Android](https://dev004h.github.io/Agagax-app/android/).
 
@@ -16,4 +17,4 @@ Première installation : [préparer son téléphone Android](https://dev004h.git
 - `android/` : installer et mettre à jour une appli sur Android.
 - `<appli>/` : page de chaque appli et ses captures d'écran.
 - `assets/` : feuille de style et icônes.
-- Les APK ne sont pas dans le dépôt : chacun est attaché à une Release permanente dont le tag porte le nom de l'appli (`agatv`). À chaque version, on remplace le fichier de cette Release et on met à jour son titre et ses nouveautés ; la page de l'appli les affiche automatiquement.
+- Les APK ne sont pas dans le dépôt : chacun est attaché à une Release permanente dont le tag porte le nom de l'appli (`agatv`, `agascan`). À chaque version, on remplace le fichier de cette Release et on met à jour son titre et ses nouveautés ; la page de l'appli les affiche automatiquement.

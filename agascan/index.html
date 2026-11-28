@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgaScan – que contient ce produit, et qui le fabrique ?</title>
+  <meta name="description" content="AgaScan : scannez un code-barres et découvrez la composition, les scores, le prix, le fabricant et les rappels d'un produit, sur Android.">
+  <link rel="icon" href="../assets/agascan.svg">
+  <link rel="stylesheet" href="../assets/style.css?v=2">
+</head>
+<body>
+<main class="page">
+
+  <nav class="fil"><a href="../">← Des trucs et des machins applicatifs</a></nav>
+
+  <header class="entete">
+    <img src="../assets/agascan.svg" alt="Icône d'AgaScan">
+    <div>
+      <h1>AgaScan</h1>
+      <p>Que contient ce produit, et qui le fabrique ?</p>
+    </div>
+  </header>
+
+  <a class="telecharger" href="https://github.com/Dev004H/Agagax-app/releases/download/agascan/AgaScan.apk">Télécharger AgaScan</a>
+  <p class="sous-bouton"><span id="version">Dernière version</span> · Android 8 ou plus récent</p>
+  <p class="sous-bouton">Première installation ? <a href="../android/">Préparez d'abord votre téléphone</a>.</p>
+
+  <h2>Ce que fait AgaScan</h2>
+  <ul class="points">
+    <li><strong>Scanner</strong> : visez le code-barres d'un produit avec l'appareil photo, sa fiche s'ouvre aussitôt. On peut aussi taper le code à la main. AgaScan lit aussi les QR codes et les DataMatrix.</li>
+    <li><strong>La fiche du produit</strong> : photo, marque, composition, allergènes, additifs, valeurs nutritionnelles, Nutri-Score, NOVA et Green-Score.</li>
+    <li><strong>Le prix</strong> : le prix médian constaté en magasin et les derniers relevés, avec l'enseigne et la ville.</li>
+    <li><strong>Qui fabrique</strong> : à qui appartient la marque, le groupe, ses dirigeants, son chiffre d'affaires, et les sociétés françaises de la marque.</li>
+    <li><strong>Sur la carte</strong> : l'usine quand elle est connue, les sièges de la société et du groupe, les magasins où le prix a été relevé.</li>
+    <li><strong>Rappels de produits</strong> : si le produit est rappelé (listeria, corps étranger…), une grande alerte rouge le signale avec le motif et la fiche officielle RappelConso.</li>
+    <li><strong>Rappels dans ce magasin</strong> : depuis un commerce, un appui long sur l'icône AgaScan liste les rappels en cours qui peuvent le concerner.</li>
+    <li><strong>Livres et médicaments</strong> : auteur, éditeur, résumé et prix d'un livre ; substances, prix, remboursement et ruptures de stock d'un médicament.</li>
+    <li>Aucune publicité, aucun compte à créer.</li>
+  </ul>
+
+  <h2>En images</h2>
+  <div class="galerie" id="captures">
+    <figure>
+      <img src="captures/01-scanner.webp" width="540" height="1090" loading="lazy" alt="Écran d'accueil : l'appareil photo vise le code-barres, avec la saisie du code en dessous">
+      <figcaption><strong>Scanner</strong>Visez le code-barres : la fiche s'ouvre dès qu'il est lu.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/02-fiche.webp" width="540" height="1090" loading="lazy" alt="Fiche du Nutella : photo du pot, marque, nom, quantité, Nutri-Score et NOVA">
+      <figcaption><strong>La fiche du produit</strong>Photo, marque, quantité, et les scores en un coup d'œil.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/03-scores.webp" width="540" height="1090" loading="lazy" alt="Nutri-Score, NOVA, Green-Score, prix médian et pays de vente">
+      <figcaption><strong>Scores et prix médian</strong>Nutri-Score, NOVA, Green-Score et prix constaté en magasin.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/04-prix.webp" width="540" height="1090" loading="lazy" alt="Prix relevés : médiane, minimum, maximum et derniers relevés par magasin">
+      <figcaption><strong>Les prix relevés</strong>Médiane, minimum, maximum, et chaque relevé avec le magasin.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/05-marque.webp" width="540" height="1090" loading="lazy" alt="Marque et groupe : Nutella appartient à Ferrero, avec son dirigeant, son siège et son chiffre d'affaires">
+      <figcaption><strong>Qui est derrière la marque</strong>Propriétaire, groupe, dirigeant, siège, chiffre d'affaires.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/06-carte.webp" width="540" height="1090" loading="lazy" alt="Carte : siège de la société en France, siège du groupe en Italie et magasins des relevés de prix">
+      <figcaption><strong>Sur la carte</strong>Sièges de la société et du groupe, magasins des relevés de prix.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/07-rappel.webp" width="540" height="1090" loading="lazy" alt="Alerte Produit rappelé : un fromage rappelé pour présence de listeria">
+      <figcaption><strong>Produit rappelé</strong>Une alerte rouge, le motif, les risques et la fiche officielle.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/08-livre.webp" width="540" height="1090" loading="lazy" alt="Fiche d'un livre : auteur, éditeur, collection, pages, sujets et résumé">
+      <figcaption><strong>Un livre</strong>Auteur, éditeur, collection, nombre de pages et résumé.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/09-aide.webp" width="540" height="1090" loading="lazy" alt="Page d'aide d'AgaScan">
+      <figcaption><strong>L'aide</strong>Un appui court sur l'icône AgaScan rappelle tous les gestes.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Bon à savoir</h2>
+  <div class="carte">
+    <p><strong>Au premier scan</strong>, Android demande l'accès à l'appareil photo : acceptez, sinon on ne peut que taper le code à la main. Une connexion Internet est nécessaire.</p>
+    <p><strong>Le pays du code-barres</strong> (« Code GS1 France ») est le pays où le code a été enregistré, pas celui où le produit a été fabriqué. L'usine exacte n'est connue que pour la viande, le lait, les œufs, le poisson et les plats préparés qui portent la marque ovale « FR xx.xxx.xxx CE ».</p>
+    <p><strong>Vos données restent sur votre téléphone.</strong> AgaScan consulte des bases publiques (Open Food Facts, RappelConso, registre des entreprises, Wikidata…) : pas de compte. Votre position n'est utilisée que si vous demandez les rappels du magasin où vous êtes.</p>
+    <p><strong>Pour mettre à jour</strong>, revenez sur cette page et touchez de nouveau « Télécharger AgaScan ».</p>
+  </div>
+
+  <div id="bloc-nouveautes" hidden>
+    <h2>Nouveautés de cette version</h2>
+    <div class="carte nouveautes" id="nouveautes"></div>
+  </div>
+
+  <footer>Des trucs et des machins applicatifs</footer>
+</main>
+
+<script>
+  // Numéro, date et nouveautés de la version en ligne, lus dans la publication GitHub « agascan ».
+  fetch("https://api.github.com/repos/Dev004H/Agagax-app/releases/tags/agascan")
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(rel => {
+      const apk = (rel.assets || []).find(a => a.name.toLowerCase().endsWith(".apk"));
+      const morceaux = [rel.name || "Dernière version"];
+      const date = apk ? apk.updated_at : rel.published_at;
+      if (date) morceaux.push("du " + new Date(date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }));
+      if (apk) morceaux.push(Math.round(apk.size / 1048576) + " Mo");
+      document.getElementById("version").textContent = morceaux.join(" · ");
+      if (rel.body && rel.body.trim()) {
+        document.getElementById("nouveautes").textContent = rel.body.trim();
+        document.getElementById("bloc-nouveautes").hidden = false;
+      }
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
