@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgaToolsIP – trois outils réseau</title>
+  <meta name="description" content="AgaToolsIP : à qui appartient un domaine, ce nom est-il libre, cette adresse IP est-elle sur liste noire. Sur Android, sans publicité.">
+  <link rel="icon" href="../assets/agatoolsip.svg">
+  <link rel="stylesheet" href="../assets/style.css?v=2">
+</head>
+<body>
+<main class="page">
+
+  <nav class="fil"><a href="../">← Des trucs et des machins applicatifs</a></nav>
+
+  <header class="entete">
+    <img src="../assets/agatoolsip.svg" alt="Icône d'AgaToolsIP">
+    <div>
+      <h1>AgaToolsIP</h1>
+      <p>Trois outils pour fouiller les noms de domaine et les adresses IP.</p>
+    </div>
+  </header>
+
+  <a class="telecharger" href="https://github.com/Dev004H/Agagax-app/releases/download/agatoolsip/AgaToolsIP.apk">Télécharger AgaToolsIP</a>
+  <p class="sous-bouton"><span id="version">Dernière version</span> · Android 5 ou plus récent</p>
+  <p class="sous-bouton">Première installation ? <a href="../android/">Préparez d'abord votre téléphone</a>.</p>
+
+  <div class="note">
+    <p><strong>Une appli d'informaticien.</strong> Elle répond à des questions bien précises, utiles quand on s'occupe d'un site internet ou d'une messagerie. Si ces mots ne vous disent rien, elle ne vous servira sans doute à rien — et c'est très bien ainsi.</p>
+  </div>
+
+  <h2>Ce que fait AgaToolsIP</h2>
+  <ul class="points">
+    <li><strong>WhoIS — à qui appartient ce domaine ?</strong> Tapez un nom de domaine (<span class="ecran">exemple.fr</span>) ou une adresse IP : l'appli interroge les registres officiels et affiche qui l'a déposé, quand, jusqu'à quand, et chez quel hébergeur. Les informations importantes sont mises en couleur.</li>
+    <li><strong>All TLDs — ce nom est-il libre ailleurs ?</strong> Donnez un nom sans extension et l'appli le cherche dans environ 1500 extensions (<span class="ecran">.fr</span>, <span class="ecran">.com</span>, <span class="ecran">.shop</span>…). On trie, on fait défiler vite avec l'ascenseur de droite, et on touche une ligne pour la vérifier à fond ou l'envoyer dans WhoIS.</li>
+    <li><strong>Test RBL — cette adresse IP est-elle sur liste noire ?</strong> Les serveurs de messagerie consultent des listes noires pour décider si un courrier est du spam. L'appli teste une adresse IP sur les principales listes et explique, liste par liste, ce qui est reproché — avec le lien vers la page de vérification quand il y en a un.</li>
+    <li><strong>Thème clair ou sombre</strong>, au choix ou selon le réglage du téléphone.</li>
+    <li>Aucune publicité, aucun compte à créer, aucun traceur.</li>
+  </ul>
+
+  <!--
+    « En images » : à remplir quand les captures auront été faites sur le téléphone, avec
+    l'appli réelle (barre d'état et barre de navigation masquées, largeur 540 px, WebP qualité 80),
+    dans agatoolsip/captures/. Enlever ce commentaire à ce moment-là.
+
+  <h2>En images</h2>
+  <div class="galerie" id="captures">
+    <figure>
+      <img src="captures/01-whois.webp" width="540" height="1087" loading="lazy" alt="Onglet WhoIS : le résultat d'une recherche sur un nom de domaine">
+      <figcaption><strong>WhoIS</strong>Qui a déposé le domaine, quand, et jusqu'à quand.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/02-tlds.webp" width="540" height="1087" loading="lazy" alt="Onglet All TLDs : un nom testé dans toutes les extensions">
+      <figcaption><strong>All TLDs</strong>Le même nom dans environ 1500 extensions, pris ou libre.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/03-rbl.webp" width="540" height="1087" loading="lazy" alt="Onglet Test RBL : une adresse IP testée sur les listes noires">
+      <figcaption><strong>Test RBL</strong>Les listes noires consultées, et ce qu'elles reprochent à l'adresse.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/04-menu.webp" width="540" height="1087" loading="lazy" alt="Le menu latéral : WhoIS, All TLDs, Test RBL, Réglages">
+      <figcaption><strong>Le menu</strong>On passe d'un outil à l'autre par le menu en haut à gauche.</figcaption>
+    </figure>
+  </div>
+  -->
+
+  <h2>Bon à savoir</h2>
+  <div class="carte">
+    <p><strong>Vos recherches restent entre votre téléphone et les serveurs publics</strong> interrogés (whois, DNS, RDAP) : pas de compte, rien ne transite par un service intermédiaire.</p>
+    <p><strong>« Probablement libre » veut dire ce qu'il dit.</strong> Pour aller vite sur 1500 extensions, All TLDs regarde d'abord le DNS, qui ne prouve pas tout : un nom déposé mais inutilisé y paraît libre. Touchez la ligne pour la faire confirmer auprès du registre.</p>
+    <p><strong>Pour mettre à jour</strong>, rien à faire : AgaToolsIP vous prévient elle-même quand une nouvelle version est publiée et l'installe d'un seul bouton. Cette page ne sert que la première fois.</p>
+    <p><strong>Il existe aussi une version pour Windows</strong>, qui n'est pas distribuée ici.</p>
+  </div>
+
+  <div id="bloc-nouveautes" hidden>
+    <h2>Nouveautés de cette version</h2>
+    <div class="carte nouveautes" id="nouveautes"></div>
+  </div>
+
+  <footer>Des trucs et des machins applicatifs</footer>
+</main>
+
+<script>
+  // Numéro, date et nouveautés de la version en ligne, lus dans la publication GitHub « agatoolsip ».
+  fetch("https://api.github.com/repos/Dev004H/Agagax-app/releases/tags/agatoolsip")
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(rel => {
+      const apk = (rel.assets || []).find(a => a.name.toLowerCase().endsWith(".apk"));
+      const morceaux = [rel.name || "Dernière version"];
+      const date = apk ? apk.updated_at : rel.published_at;
+      if (date) morceaux.push("du " + new Date(date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }));
+      if (apk) morceaux.push(Math.round(apk.size / 1048576) + " Mo");
+      document.getElementById("version").textContent = morceaux.join(" · ");
+      if (rel.body && rel.body.trim()) {
+        document.getElementById("nouveautes").textContent = rel.body.trim();
+        document.getElementById("bloc-nouveautes").hidden = false;
+      }
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
