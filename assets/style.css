@@ -167,6 +167,13 @@ ul.points li { margin-bottom: 8px; }
   }
 }
 
+/* Fenêtres de dialogue détourées (dans une étape) : hauteur libre, deux par ligne sur ordinateur */
+.galerie.dialogues { margin: 14px 0 0; padding: 0 0 12px; grid-auto-columns: 85%; }
+.galerie.dialogues img { aspect-ratio: auto; }
+@media (min-width: 720px) {
+  .galerie.dialogues { grid-template-columns: repeat(2, 1fr); padding: 0 0 14px; }
+}
+
 .nouveautes { white-space: pre-line; }
 
 footer { margin-top: 40px; color: var(--doux); font-size: 14px; text-align: center; }

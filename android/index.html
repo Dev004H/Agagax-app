@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Installer une appli sur Android</title>
   <meta name="description" content="Préparer son téléphone Android pour installer une application qui ne vient pas du Play Store.">
-  <link rel="stylesheet" href="../assets/style.css?v=2">
+  <link rel="stylesheet" href="../assets/style.css?v=3">
 </head>
 <body>
 <main class="page">
@@ -48,7 +48,26 @@
     <li>
       <h3>Installer</h3>
       <p>Touchez <span class="ecran">Installer</span>.</p>
-      <p>Google Play Protect peut afficher <em>appli inconnue</em> ou <em>appli bloquée</em> : touchez <span class="ecran">Plus de détails</span>, puis <span class="ecran">Installer quand même</span>. S'il propose d'envoyer l'appli pour analyse, vous pouvez accepter ou refuser, cela ne change rien.</p>
+      <p>Google Play Protect peut alors afficher <em>appli inconnue</em>, <em>appli bloquée</em>, voire <strong>appli dangereuse</strong>. Pas d'inquiétude : il suffit de passer outre.</p>
+      <div class="note">
+        <p><strong>« Appli dangereuse » : une fausse alerte.</strong> Google ne connaît que les applis du Play Store. Celles de ce site n'y sont pas, alors il les signale par principe, sans qu'elles aient rien de dangereux. Pour passer outre :</p>
+        <ul class="points">
+          <li>ne touchez <strong>pas</strong> <span class="ecran">OK</span>, qui annule l'installation ;</li>
+          <li>touchez <span class="ecran">Plus de détails</span> (ou la petite flèche à côté) : le bouton <span class="ecran">Installer quand même</span> apparaît en dessous ;</li>
+          <li>touchez <span class="ecran">Installer quand même</span>.</li>
+        </ul>
+        <p>S'il propose ensuite d'envoyer l'appli pour analyse, vous pouvez accepter ou refuser, cela ne change rien. N'acceptez cet avertissement que pour les applis téléchargées sur ce site.</p>
+      </div>
+      <div class="galerie dialogues">
+        <figure>
+          <img src="captures/play-protect-samsung.webp" width="540" height="739" loading="lazy" alt="Fenêtre Google Play Protect « Appli dangereuse bloquée » sur un Samsung, avec « Plus de détails » et un bouton OK">
+          <figcaption><strong>Sur un Samsung</strong>Touchez « Plus de détails », puis « Installer quand même ». Pas « OK ».</figcaption>
+        </figure>
+        <figure>
+          <img src="captures/play-protect-sombre.webp" width="540" height="713" loading="lazy" alt="Fenêtre Google Play Protect « Appli dangereuse bloquée » en thème sombre, avec « Plus de détails » et un bouton OK">
+          <figcaption><strong>Sur un autre téléphone, en thème sombre</strong>Même fenêtre, même geste : « Plus de détails », puis « Installer quand même ».</figcaption>
+        </figure>
+      </div>
       <p>Sur certains Xiaomi, une analyse de sécurité se lance : laissez-la finir, puis choisissez de continuer l'installation.</p>
     </li>
     <li>
@@ -77,6 +96,11 @@
   <div class="carte">
     <h3>« Erreur d'analyse du package »</h3>
     <p>Le fichier est incomplet, ou la version d'Android est trop ancienne pour cette appli. Supprimez le fichier, retéléchargez-le, et vérifiez la version minimale indiquée sur la page de l'appli.</p>
+  </div>
+  <div class="carte">
+    <h3>« Appli dangereuse bloquée », sans bouton « Installer quand même »</h3>
+    <p>Play Protect refuse parfois toute installation. Mettez-le en pause le temps d'installer : ouvrez l'appli <span class="ecran">Play Store</span>, touchez votre photo de profil en haut à droite → <span class="ecran">Play Protect</span> → la roue dentée en haut à droite, et désactivez <span class="ecran">Analyser les applis avec Play Protect</span>. Installez l'appli, puis <strong>réactivez aussitôt</strong> cette analyse.</p>
+    <p>Si plus tard Play Protect propose de désinstaller l'appli, touchez <span class="ecran">Ignorer</span> ou <span class="ecran">Conserver l'appli</span>.</p>
   </div>
   <div class="carte">
     <h3>Rien ne se passe en touchant le fichier</h3>
