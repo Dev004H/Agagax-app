@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AgaToolsIP – la boîte à outils réseau</title>
-  <meta name="description" content="AgaToolsIP : WhoIS, DNS, traceroute avec carte, noms de domaine libres, listes noires, appareils du réseau local et Bluetooth. Sur Android, sans publicité.">
+  <meta name="description" content="AgaToolsIP : WhoIS, DNS, traceroute avec carte, noms de domaine libres, listes noires, appareils du réseau local et Bluetooth, réseaux Wi-Fi. Sur Android, sans publicité.">
   <link rel="icon" href="../assets/agatoolsip.svg">
   <link rel="stylesheet" href="../assets/style.css?v=3">
 </head>
@@ -45,7 +45,8 @@
     <li><strong>All TLDs — ce nom est-il libre ailleurs ?</strong> Donnez un nom sans extension et l'appli le cherche dans environ 1500 extensions (<span class="ecran">.fr</span>, <span class="ecran">.com</span>, <span class="ecran">.shop</span>…) en quelques secondes. On trie par extension, pays ou résultat, et on touche une ligne pour la vérifier à fond ou l'envoyer dans WhoIS.</li>
     <li><strong>Test RBL — cette adresse IP est-elle sur liste noire ?</strong> Les serveurs de messagerie consultent des listes noires pour décider si un courrier est du spam. L'appli teste une adresse IP sur les principales listes et explique, liste par liste, ce qui est reproché — avec le lien vers la page de vérification quand il y en a un.</li>
     <li><strong>Réseau local — qui est branché à la maison ?</strong> Tous les appareils du Wi-Fi : box, ordinateurs, caméras, imprimantes, prises connectées… avec leur fabricant, leur nature et les services qu'ils proposent. Les <strong>points d'attention</strong> sont signalés en orange (accès non chiffré, réglage risqué de la box…), avec la recherche des failles connues des logiciels trouvés.</li>
-    <li><strong>Réseau Bluetooth — qu'y a-t-il autour de moi ?</strong> Les appareils Bluetooth à portée (écouteurs, montres, télés, téléphones…), reconnus de la même façon. Les traceurs (AirTag, SmartTag, Tile…) sont signalés.</li>
+    <li><strong>Réseau Bluetooth — qu'y a-t-il autour de moi ?</strong> Les appareils Bluetooth à portée (écouteurs, montres, télés, téléphones…), reconnus de la même façon. Les traceurs (AirTag, SmartTag, Tile…) sont signalés. La fiche de chaque appareil dit ce qu'il est probablement (« SBF77 » : un pèse-personne SilverCrest) et lance d'un geste la recherche de son nom sur Internet.</li>
+    <li><strong>Réseaux Wi-Fi — quel canal choisir ?</strong> Les réseaux alentour avec leur signal, leur sécurité et leur norme. Les boutons 2,4, 5 et 6 GHz restent enfoncés et se combinent : chaque bande enfoncée affiche le graphique de ses canaux, avec le canal le plus libre.</li>
     <li><strong>Thème clair ou sombre</strong>, au choix ou selon le réglage du téléphone.</li>
     <li>Aucune publicité, aucun compte à créer, aucun traceur.</li>
   </ul>
@@ -85,11 +86,19 @@
       <figcaption><strong>Points d'attention</strong>Ce qui mérite d'être vérifié, expliqué simplement.</figcaption>
     </figure>
     <figure>
-      <img src="captures/09-bluetooth.webp" width="540" height="1090" loading="lazy" alt="Réseau Bluetooth : bracelet, traceur signalé, téléphones, télé et écouteurs à portée">
+      <img src="captures/09-bluetooth.webp" width="540" height="1090" loading="lazy" alt="Réseau Bluetooth : un traceur signalé, un téléphone et un pèse-personne à portée, puis les appareils déjà vus">
       <figcaption><strong>Réseau Bluetooth</strong>Ce qui est à portée, traceurs signalés.</figcaption>
     </figure>
     <figure>
-      <img src="captures/10-menu.webp" width="540" height="1090" loading="lazy" alt="Le menu : WhoIS, DNS, Traceroute, All TLDs, Test RBL, Réseau local, Réseau Bluetooth, Paramètres">
+      <img src="captures/10-fiche-bluetooth.webp" width="540" height="1090" loading="lazy" alt="Fiche de l'appareil SBF77 : probablement un pèse-personne SilverCrest, avec le lien de recherche sur Internet">
+      <figcaption><strong>Ce que c'est</strong>Le produit probable, et sa recherche sur Internet.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/11-wifi.webp" width="540" height="1090" loading="lazy" alt="Réseaux Wi-Fi : boutons 2,4 GHz et 5 GHz enfoncés, un graphique des canaux pour chaque bande, puis les réseaux">
+      <figcaption><strong>Réseaux Wi-Fi</strong>Les canaux occupés, bande par bande, et le plus libre.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/12-menu.webp" width="540" height="1090" loading="lazy" alt="Le menu : WhoIS, DNS, Traceroute, All TLDs, Test RBL, Réseau local, Réseau Bluetooth, Réseaux Wi-Fi, Paramètres">
       <figcaption><strong>Le menu</strong>On passe d'un outil à l'autre par le menu en haut à droite.</figcaption>
     </figure>
   </div>
@@ -97,7 +106,7 @@
   <h2>Bon à savoir</h2>
   <div class="carte">
     <p><strong>Vos recherches restent entre votre téléphone et les serveurs publics</strong> interrogés (whois, DNS, RDAP) : pas de compte, rien ne transite par un service intermédiaire. Seules exceptions, à votre demande : la carte du traceroute demande où se trouvent les routeurs publics, et la recherche de failles interroge la base publique NVD.</p>
-    <p><strong>Le réseau local et le Bluetooth ne montrent que ce qui est autour de vous.</strong> Ces analyses restent sur le téléphone ; pour le Bluetooth, Android demande l'autorisation de voir les appareils à proximité.</p>
+    <p><strong>Le réseau local, le Bluetooth et le Wi-Fi ne montrent que ce qui est autour de vous.</strong> Ces analyses restent sur le téléphone ; pour le Bluetooth, Android demande l'autorisation de voir les appareils à proximité, et pour le Wi-Fi celle de la localisation (c'est Android qui l'exige pour lister les réseaux).</p>
     <p><strong>« Probablement libre » veut dire ce qu'il dit.</strong> Pour aller vite sur 1500 extensions, All TLDs regarde d'abord le DNS, qui ne prouve pas tout : un nom déposé mais inutilisé y paraît libre. Touchez la ligne pour la faire confirmer auprès du registre.</p>
     <p><strong>Android indique que l'appli n'est pas compatible ?</strong> Certains téléphones, comme le Redmi A3, n'acceptent que les applis 32 bits : installez alors la <a href="https://github.com/Dev004H/Agagax-app/releases/download/agatoolsip32/AgaToolsIP_32.apk">version 32 bits</a>. C'est la même appli ; ses mises à jour restent ensuite en 32 bits.</p>
     <p><strong>Pour mettre à jour</strong>, rien à faire : AgaToolsIP vous prévient elle-même quand une nouvelle version est publiée et l'installe d'un seul bouton. Cette page ne sert que la première fois.</p>
