@@ -13,15 +13,23 @@
 
   <nav class="fil"><a href="../">← Des trucs et des machins applicatifs</a></nav>
 
-  <header class="entete">
+  <!-- En-tête compact : le texte ne dépasse pas la hauteur de l'icône (72 px). -->
+  <style>
+    .entete.compacte { align-items: center; gap: 14px; }
+    .entete.compacte h1 { font-size: 26px; line-height: 1; }
+    .entete.compacte h1 small { display: inline-block; font-size: 12px; line-height: 1.25; font-weight: normal; color: var(--doux); }
+    .entete.compacte p { margin: 0; font-size: 13px; line-height: 1.2; }
+    /* Téléphone : la version passe sous le titre ; en ligne à part entière, elle n'agrandit pas la ligne du titre. */
+    @media (max-width: 520px) { .entete.compacte h1 small { display: block; } }
+  </style>
+  <header class="entete compacte">
     <img src="../assets/agatv.svg" alt="Icône d'AgaTV">
     <div>
-      <h1>AgaTV <small style="display: inline-block; font-size: 14px; line-height: 1.35; font-weight: normal; color: var(--doux);">(<span id="version">Dernière version</span> · Android 8 ou plus récent)</small></h1>
-      <p>Le programme TV de toutes vos chaînes, sans publicité.</p>
+      <h1>AgaTV <small>(<span id="version">Dernière version</span>)</small></h1>
+      <p>Première installation ? <a href="../android/">Préparez d'abord votre téléphone</a>.</p>
     </div>
   </header>
 
-  <p class="sous-bouton" style="margin-bottom: 10px;">Première installation ? <a href="../android/">Préparez d'abord votre téléphone</a>.</p>
   <a class="telecharger" href="https://github.com/Dev004H/Agagax-app/releases/download/agatv/AgaTV.apk">Télécharger AgaTV</a>
   <p class="sous-bouton" style="margin-top: 10px;"><a href="https://github.com/Dev004H/Agagax-app/releases/download/agatv32/AgaTV_32.apk">Télécharger la version 32 bits</a></p>
 
@@ -100,12 +108,12 @@
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .then(rel => {
       const apk = (rel.assets || []).find(a => a.name.toLowerCase().endsWith(".apk"));
-      // « AgaTV 2026.12.03.2231 » → « version 2026.12.03.2231 » : le nom est déjà écrit à côté.
-      const morceaux = [(rel.name || "Dernière version").replace(/^AgaTV\s+/i, "version ")];
+      // « AgaTV 2026.12.03.2231 » → « v2026.12.03.2231 du 4/12/2026 · 32 Mo » : le nom est déjà écrit à côté.
+      let texte = (rel.name || "Dernière version").replace(/^AgaTV\s+/i, "v");
       const date = apk ? apk.updated_at : rel.published_at;
-      if (date) morceaux.push("du " + new Date(date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }));
-      if (apk) morceaux.push(Math.round(apk.size / 1048576) + " Mo");
-      document.getElementById("version").textContent = morceaux.join(" · ");
+      if (date) { const d = new Date(date); texte += " du " + d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear(); }
+      if (apk) texte += " · " + Math.round(apk.size / 1048576) + " Mo";
+      document.getElementById("version").textContent = texte;
       if (rel.body && rel.body.trim()) {
         document.getElementById("nouveautes").textContent = rel.body.trim();
         document.getElementById("bloc-nouveautes").hidden = false;
