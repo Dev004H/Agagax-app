@@ -36,6 +36,7 @@
   <h2>Ce que fait AgaScan</h2>
   <ul class="points">
     <li><strong>Scanner</strong> : visez le code-barres d'un produit avec l'appareil photo, sa fiche s'ouvre aussitôt. On peut aussi taper le code à la main. AgaScan lit aussi les QR codes et les DataMatrix.</li>
+    <li><strong>Les autres QR codes</strong> : lien vers un site, réseau Wi-Fi, carte de visite, numéro de téléphone, SMS, e-mail, lieu, rendez-vous ou virement d'une facture. AgaScan montre d'abord en clair ce que contient le code, puis propose le bon bouton : ouvrir le lien, se connecter au Wi-Fi, ajouter le contact ou le rendez-vous, appeler…</li>
     <li><strong>La fiche du produit</strong> : photo, marque, composition, allergènes, additifs, valeurs nutritionnelles, Nutri-Score, NOVA et Green-Score.</li>
     <li><strong>Le prix</strong> : le prix médian constaté en magasin et les derniers relevés, avec l'enseigne et la ville.</li>
     <li><strong>Qui fabrique</strong> : à qui appartient la marque, le groupe, ses dirigeants, son chiffre d'affaires, et les sociétés françaises de la marque.</li>
@@ -81,6 +82,18 @@
       <figcaption><strong>Un livre</strong>Auteur, éditeur, collection, nombre de pages et résumé.</figcaption>
     </figure>
     <figure>
+      <img src="captures/10-qr-lien.webp" width="540" height="1090" loading="lazy" alt="QR code d'un lien : le nom du site, l'adresse complète et la mention Connexion sécurisée, avec les boutons Ouvrir le lien, Copier et Partager">
+      <figcaption><strong>Un QR code de lien</strong>Vous voyez où il mène avant de l'ouvrir.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/11-qr-wifi.webp" width="540" height="1090" loading="lazy" alt="QR code d'un réseau Wi-Fi : nom du réseau, sécurité, mot de passe masqué et bouton Se connecter">
+      <figcaption><strong>Un QR code de Wi-Fi</strong>Se connecter d'un bouton, sans recopier le mot de passe.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/12-qr-contact.webp" width="540" height="1090" loading="lazy" alt="QR code d'une carte de visite : nom, société, téléphone, e-mail, adresse et bouton Ajouter aux contacts">
+      <figcaption><strong>Une carte de visite</strong>Ajouter le contact, appeler ou écrire.</figcaption>
+    </figure>
+    <figure>
       <img src="captures/09-aide.webp" width="540" height="1090" loading="lazy" alt="Page d'aide d'AgaScan">
       <figcaption><strong>L'aide</strong>Un appui court sur l'icône AgaScan rappelle tous les gestes.</figcaption>
     </figure>
@@ -91,6 +104,7 @@
     <p><strong>Au premier scan</strong>, Android demande l'accès à l'appareil photo : acceptez, sinon on ne peut que taper le code à la main. Une connexion Internet est nécessaire.</p>
     <p><strong>Le pays du code-barres</strong> (« Code GS1 France ») est le pays où le code a été enregistré, pas celui où le produit a été fabriqué. L'usine exacte n'est connue que pour la viande, le lait, les œufs, le poisson et les plats préparés qui portent la marque ovale « FR xx.xxx.xxx CE ».</p>
     <p><strong>Vos données restent sur votre téléphone.</strong> AgaScan consulte des bases publiques (Open Food Facts, RappelConso, registre des entreprises, Wikidata…) : pas de compte. Votre position n'est utilisée que si vous demandez les rappels du magasin où vous êtes.</p>
+    <p><strong>Un QR code peut cacher un piège</strong> (faux site, numéro surtaxé…). Avec AgaScan, rien ne s'ouvre tout seul : vous voyez d'abord où mène le code, avec une mise en garde si le lien est raccourci, imite un site connu ou n'est pas sécurisé, ou si le numéro est surtaxé. Android vous demande toujours de confirmer avant d'appeler, d'envoyer, ou d'enregistrer un contact, un réseau Wi-Fi ou un rendez-vous. AgaScan ne fait aucun paiement : pour un virement, il affiche le bénéficiaire et l'IBAN, à recopier dans l'appli de votre banque.</p>
     <p><strong>Il faut Android 8 ou plus récent.</strong></p>
     <p><strong>Android indique que l'appli n'est pas compatible ?</strong> Certains téléphones, comme le Redmi A3, n'acceptent que les applis 32 bits : installez alors la <a href="https://github.com/Dev004H/Agagax-app/releases/download/agascan32/AgaScan_32.apk">version 32 bits</a>. C'est la même appli ; ses mises à jour restent ensuite en 32 bits.</p>
     <p><strong>Pour mettre à jour</strong>, rien à faire : AgaScan vous prévient elle-même quand une nouvelle version est publiée et l'installe d'un seul bouton. Cette page ne sert que la première fois.</p>
