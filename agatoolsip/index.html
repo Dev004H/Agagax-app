@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AgaToolsIP – trois outils réseau</title>
-  <meta name="description" content="AgaToolsIP : à qui appartient un domaine, ce nom est-il libre, cette adresse IP est-elle sur liste noire. Sur Android, sans publicité.">
+  <title>AgaToolsIP – la boîte à outils réseau</title>
+  <meta name="description" content="AgaToolsIP : WhoIS, DNS, traceroute avec carte, noms de domaine libres, listes noires, appareils du réseau local et Bluetooth. Sur Android, sans publicité.">
   <link rel="icon" href="../assets/agatoolsip.svg">
   <link rel="stylesheet" href="../assets/style.css?v=3">
 </head>
@@ -13,63 +13,94 @@
 
   <nav class="fil"><a href="../">← Des trucs et des machins applicatifs</a></nav>
 
-  <header class="entete">
+  <!-- En-tête compact : le texte ne dépasse pas la hauteur de l'icône (72 px). -->
+  <style>
+    .entete.compacte { align-items: center; gap: 14px; }
+    .entete.compacte h1 { font-size: 26px; line-height: 1; }
+    .entete.compacte h1 small { display: inline-block; font-size: 12px; line-height: 1.25; font-weight: normal; color: var(--doux); }
+    .entete.compacte p { margin: 0; font-size: 13px; line-height: 1.2; }
+    /* Téléphone : la version passe sous le titre ; en ligne à part entière, elle n'agrandit pas la ligne du titre. */
+    @media (max-width: 520px) { .entete.compacte h1 small { display: block; } }
+  </style>
+  <header class="entete compacte">
     <img src="../assets/agatoolsip.svg" alt="Icône d'AgaToolsIP">
     <div>
-      <h1>AgaToolsIP</h1>
-      <p>Trois outils pour fouiller les noms de domaine et les adresses IP.</p>
+      <h1>AgaToolsIP <small>(<span id="version">Dernière version</span>)</small></h1>
+      <p>Première installation ? <a href="../android/">Préparez d'abord votre téléphone</a>.</p>
     </div>
   </header>
 
   <a class="telecharger" href="https://github.com/Dev004H/Agagax-app/releases/download/agatoolsip/AgaToolsIP.apk">Télécharger AgaToolsIP</a>
-  <p class="sous-bouton"><span id="version">Dernière version</span> · Android 5 ou plus récent</p>
-  <p class="sous-bouton">Première installation ? <a href="../android/">Préparez d'abord votre téléphone</a>.</p>
+  <p class="sous-bouton" style="margin-top: 10px;"><a href="https://github.com/Dev004H/Agagax-app/releases/download/agatoolsip32/AgaToolsIP_32.apk">Télécharger la version 32 bits</a></p>
 
   <div class="note">
-    <p><strong>Une appli d'informaticien.</strong> Elle répond à des questions bien précises, utiles quand on s'occupe d'un site internet ou d'une messagerie. Si ces mots ne vous disent rien, elle ne vous servira sans doute à rien — et c'est très bien ainsi.</p>
+    <p><strong>Une appli d'informaticien.</strong> Elle répond à des questions bien précises, utiles quand on s'occupe d'un site internet, d'une messagerie ou du réseau de la maison. Si ces mots ne vous disent rien, elle ne vous servira sans doute à rien — et c'est très bien ainsi.</p>
   </div>
 
   <h2>Ce que fait AgaToolsIP</h2>
   <ul class="points">
-    <li><strong>WhoIS — à qui appartient ce domaine ?</strong> Tapez un nom de domaine (<span class="ecran">exemple.fr</span>) ou une adresse IP : l'appli interroge les registres officiels et affiche qui l'a déposé, quand, jusqu'à quand, et chez quel hébergeur. Les informations importantes sont mises en couleur.</li>
-    <li><strong>All TLDs — ce nom est-il libre ailleurs ?</strong> Donnez un nom sans extension et l'appli le cherche dans environ 1500 extensions (<span class="ecran">.fr</span>, <span class="ecran">.com</span>, <span class="ecran">.shop</span>…). On trie, on fait défiler vite avec l'ascenseur de droite, et on touche une ligne pour la vérifier à fond ou l'envoyer dans WhoIS.</li>
+    <li><strong>WhoIS — à qui appartient ce domaine ?</strong> Tapez un nom de domaine (<span class="ecran">exemple.fr</span>) ou une adresse IP : l'appli interroge les registres officiels et affiche qui l'a déposé, quand, jusqu'à quand, et chez quel bureau d'enregistrement. Les informations importantes sont mises en couleur.</li>
+    <li><strong>DNS — que dit l'annuaire d'internet ?</strong> Toutes les fiches d'un nom en une fois (adresses, serveurs de messagerie, textes de vérification…) ou un seul type au choix. Chaque fiche explique en français ce que veut dire son abréviation. Le serveur interrogé se choisit dans les paramètres.</li>
+    <li><strong>Traceroute — par où passent les données ?</strong> Le chemin jusqu'à un serveur, routeur par routeur, avec le temps de réponse de chacun, puis le même chemin dessiné sur une carte.</li>
+    <li><strong>All TLDs — ce nom est-il libre ailleurs ?</strong> Donnez un nom sans extension et l'appli le cherche dans environ 1500 extensions (<span class="ecran">.fr</span>, <span class="ecran">.com</span>, <span class="ecran">.shop</span>…) en quelques secondes. On trie par extension, pays ou résultat, et on touche une ligne pour la vérifier à fond ou l'envoyer dans WhoIS.</li>
     <li><strong>Test RBL — cette adresse IP est-elle sur liste noire ?</strong> Les serveurs de messagerie consultent des listes noires pour décider si un courrier est du spam. L'appli teste une adresse IP sur les principales listes et explique, liste par liste, ce qui est reproché — avec le lien vers la page de vérification quand il y en a un.</li>
+    <li><strong>Réseau local — qui est branché à la maison ?</strong> Tous les appareils du Wi-Fi : box, ordinateurs, caméras, imprimantes, prises connectées… avec leur fabricant, leur nature et les services qu'ils proposent. Les <strong>points d'attention</strong> sont signalés en orange (accès non chiffré, réglage risqué de la box…), avec la recherche des failles connues des logiciels trouvés.</li>
+    <li><strong>Réseau Bluetooth — qu'y a-t-il autour de moi ?</strong> Les appareils Bluetooth à portée (écouteurs, montres, télés, téléphones…), reconnus de la même façon. Les traceurs (AirTag, SmartTag, Tile…) sont signalés.</li>
     <li><strong>Thème clair ou sombre</strong>, au choix ou selon le réglage du téléphone.</li>
     <li>Aucune publicité, aucun compte à créer, aucun traceur.</li>
   </ul>
 
-  <!--
-    « En images » : à remplir quand les captures auront été faites sur le téléphone, avec
-    l'appli réelle (barre d'état et barre de navigation masquées, largeur 540 px, WebP qualité 80),
-    dans agatoolsip/captures/. Enlever ce commentaire à ce moment-là.
-
   <h2>En images</h2>
   <div class="galerie" id="captures">
     <figure>
-      <img src="captures/01-whois.webp" width="540" height="1087" loading="lazy" alt="Onglet WhoIS : le résultat d'une recherche sur un nom de domaine">
-      <figcaption><strong>WhoIS</strong>Qui a déposé le domaine, quand, et jusqu'à quand.</figcaption>
+      <img src="captures/01-whois.webp" width="540" height="1090" loading="lazy" alt="WhoIS : la fiche du domaine wikipedia.org chez son registre">
+      <figcaption><strong>WhoIS</strong>Qui a déposé le domaine, chez qui, quand, et jusqu'à quand.</figcaption>
     </figure>
     <figure>
-      <img src="captures/02-tlds.webp" width="540" height="1087" loading="lazy" alt="Onglet All TLDs : un nom testé dans toutes les extensions">
+      <img src="captures/02-dns.webp" width="540" height="1090" loading="lazy" alt="DNS : les adresses, serveurs de noms et de messagerie de wikipedia.org">
+      <figcaption><strong>DNS</strong>Toutes les fiches d'un nom : adresses, serveurs de noms, messagerie, textes.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/03-traceroute.webp" width="540" height="1090" loading="lazy" alt="Traceroute : chaque routeur traversé jusqu'à wikipedia.org, avec ses temps de réponse">
+      <figcaption><strong>Traceroute</strong>Chaque routeur traversé, et le temps qu'il met à répondre.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/04-carte.webp" width="540" height="1090" loading="lazy" alt="Traceroute : le chemin vers wikipedia.org dessiné sur une carte de France">
+      <figcaption><strong>La carte</strong>Le même chemin, ville par ville.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/05-tlds.webp" width="540" height="1090" loading="lazy" alt="All TLDs : le nom « lumiere » testé dans 1435 extensions, pris ou probablement libre">
       <figcaption><strong>All TLDs</strong>Le même nom dans environ 1500 extensions, pris ou libre.</figcaption>
     </figure>
     <figure>
-      <img src="captures/03-rbl.webp" width="540" height="1087" loading="lazy" alt="Onglet Test RBL : une adresse IP testée sur les listes noires">
+      <img src="captures/06-rbl.webp" width="540" height="1090" loading="lazy" alt="Test RBL : l'adresse de test 127.0.0.2 listée sur chaque liste noire, avec les explications">
       <figcaption><strong>Test RBL</strong>Les listes noires consultées, et ce qu'elles reprochent à l'adresse.</figcaption>
     </figure>
     <figure>
-      <img src="captures/04-menu.webp" width="540" height="1087" loading="lazy" alt="Le menu latéral : WhoIS, All TLDs, Test RBL, Réglages">
-      <figcaption><strong>Le menu</strong>On passe d'un outil à l'autre par le menu en haut à gauche.</figcaption>
+      <img src="captures/07-reseau-local.webp" width="540" height="1090" loading="lazy" alt="Réseau local : la box, un serveur, des caméras, une prise connectée et une télé, avec leurs adresses">
+      <figcaption><strong>Réseau local</strong>Les appareils de la maison, reconnus et classés.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/08-point-attention.webp" width="540" height="1090" loading="lazy" alt="Fiche de la box : un point d'attention signale l'UPnP actif, puis les services découverts">
+      <figcaption><strong>Points d'attention</strong>Ce qui mérite d'être vérifié, expliqué simplement.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/09-bluetooth.webp" width="540" height="1090" loading="lazy" alt="Réseau Bluetooth : bracelet, traceur signalé, téléphones, télé et écouteurs à portée">
+      <figcaption><strong>Réseau Bluetooth</strong>Ce qui est à portée, traceurs signalés.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/10-menu.webp" width="540" height="1090" loading="lazy" alt="Le menu : WhoIS, DNS, Traceroute, All TLDs, Test RBL, Réseau local, Réseau Bluetooth, Paramètres">
+      <figcaption><strong>Le menu</strong>On passe d'un outil à l'autre par le menu en haut à droite.</figcaption>
     </figure>
   </div>
-  -->
 
   <h2>Bon à savoir</h2>
   <div class="carte">
-    <p><strong>Vos recherches restent entre votre téléphone et les serveurs publics</strong> interrogés (whois, DNS, RDAP) : pas de compte, rien ne transite par un service intermédiaire.</p>
+    <p><strong>Vos recherches restent entre votre téléphone et les serveurs publics</strong> interrogés (whois, DNS, RDAP) : pas de compte, rien ne transite par un service intermédiaire. Seules exceptions, à votre demande : la carte du traceroute demande où se trouvent les routeurs publics, et la recherche de failles interroge la base publique NVD.</p>
+    <p><strong>Le réseau local et le Bluetooth ne montrent que ce qui est autour de vous.</strong> Ces analyses restent sur le téléphone ; pour le Bluetooth, Android demande l'autorisation de voir les appareils à proximité.</p>
     <p><strong>« Probablement libre » veut dire ce qu'il dit.</strong> Pour aller vite sur 1500 extensions, All TLDs regarde d'abord le DNS, qui ne prouve pas tout : un nom déposé mais inutilisé y paraît libre. Touchez la ligne pour la faire confirmer auprès du registre.</p>
+    <p><strong>Android indique que l'appli n'est pas compatible ?</strong> Certains téléphones, comme le Redmi A3, n'acceptent que les applis 32 bits : installez alors la <a href="https://github.com/Dev004H/Agagax-app/releases/download/agatoolsip32/AgaToolsIP_32.apk">version 32 bits</a>. C'est la même appli ; ses mises à jour restent ensuite en 32 bits.</p>
     <p><strong>Pour mettre à jour</strong>, rien à faire : AgaToolsIP vous prévient elle-même quand une nouvelle version est publiée et l'installe d'un seul bouton. Cette page ne sert que la première fois.</p>
-    <p><strong>Il existe aussi une version pour Windows</strong>, qui n'est pas distribuée ici.</p>
   </div>
 
   <div id="bloc-nouveautes" hidden>
@@ -86,11 +117,12 @@
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .then(rel => {
       const apk = (rel.assets || []).find(a => a.name.toLowerCase().endsWith(".apk"));
-      const morceaux = [rel.name || "Dernière version"];
+      // « AgaToolsIP 2026.12.03.2247 » → « v2026.12.03.2247 du 4/12/2026 · 40 Mo » : le nom est déjà écrit à côté.
+      let texte = (rel.name || "Dernière version").replace(/^AgaToolsIP\s+/i, "v");
       const date = apk ? apk.updated_at : rel.published_at;
-      if (date) morceaux.push("du " + new Date(date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }));
-      if (apk) morceaux.push(Math.round(apk.size / 1048576) + " Mo");
-      document.getElementById("version").textContent = morceaux.join(" · ");
+      if (date) { const d = new Date(date); texte += " du " + d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear(); }
+      if (apk) texte += " · " + Math.round(apk.size / 1048576) + " Mo";
+      document.getElementById("version").textContent = texte;
       if (rel.body && rel.body.trim()) {
         document.getElementById("nouveautes").textContent = rel.body.trim();
         document.getElementById("bloc-nouveautes").hidden = false;

@@ -8,7 +8,7 @@ Applications faites maison, à installer sur Android.
 |---|---|---|
 | AgaTV – programme TV | [Voir](https://dev004h.github.io/Agagax-app/agatv/) | [AgaTV.apk](https://github.com/Dev004H/Agagax-app/releases/download/agatv/AgaTV.apk) |
 | AgaScan – que contient ce produit, et qui le fabrique ? | [Voir](https://dev004h.github.io/Agagax-app/agascan/) | [AgaScan.apk](https://github.com/Dev004H/Agagax-app/releases/download/agascan/AgaScan.apk) |
-| AgaToolsIP – WhoIS, toutes les extensions, test RBL | [Voir](https://dev004h.github.io/Agagax-app/agatoolsip/) | [AgaToolsIP.apk](https://github.com/Dev004H/Agagax-app/releases/download/agatoolsip/AgaToolsIP.apk) |
+| AgaToolsIP – WhoIS, DNS, traceroute, extensions, test RBL, réseau local et Bluetooth | [Voir](https://dev004h.github.io/Agagax-app/agatoolsip/) | [AgaToolsIP.apk](https://github.com/Dev004H/Agagax-app/releases/download/agatoolsip/AgaToolsIP.apk) |
 
 Première installation : [préparer son téléphone Android](https://dev004h.github.io/Agagax-app/android/).
 
