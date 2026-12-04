@@ -16,14 +16,14 @@
   <header class="entete">
     <img src="../assets/agatv.svg" alt="Icône d'AgaTV">
     <div>
-      <h1>AgaTV</h1>
+      <h1>AgaTV <small style="display: inline-block; font-size: 14px; line-height: 1.35; font-weight: normal; color: var(--doux);">(<span id="version">Dernière version</span> · Android 8 ou plus récent)</small></h1>
       <p>Le programme TV de toutes vos chaînes, sans publicité.</p>
     </div>
   </header>
 
+  <p class="sous-bouton" style="margin-bottom: 10px;">Première installation ? <a href="../android/">Préparez d'abord votre téléphone</a>.</p>
   <a class="telecharger" href="https://github.com/Dev004H/Agagax-app/releases/download/agatv/AgaTV.apk">Télécharger AgaTV</a>
-  <p class="sous-bouton"><span id="version">Dernière version</span> · Android 8 ou plus récent</p>
-  <p class="sous-bouton">Première installation ? <a href="../android/">Préparez d'abord votre téléphone</a>.</p>
+  <p class="sous-bouton" style="margin-top: 10px;"><a href="https://github.com/Dev004H/Agagax-app/releases/download/agatv32/AgaTV_32.apk">Télécharger la version 32 bits</a></p>
 
   <h2>Ce que fait AgaTV</h2>
   <ul class="points">
@@ -81,7 +81,7 @@
   <h2>Bon à savoir</h2>
   <div class="carte">
     <p><strong>Au premier lancement</strong>, AgaTV télécharge les programmes des prochains jours : quelques secondes à une minute selon la connexion. Le Wi-Fi est conseillé.</p>
-    <p><strong>Téléphone d'entrée de gamme (Android Go, comme le Redmi A3) ?</strong> Si Android indique que l'appli n'est pas compatible, installez plutôt la <a href="https://github.com/Dev004H/Agagax-app/releases/download/agatv32/AgaTV_32.apk">version pour téléphones 32 bits</a>. C'est la même appli ; ses mises à jour restent ensuite en 32 bits.</p>
+    <p><strong>Android indique que l'appli n'est pas compatible ?</strong> Certains téléphones, comme le Redmi A3, n'acceptent que les applis 32 bits : installez alors la <a href="https://github.com/Dev004H/Agagax-app/releases/download/agatv32/AgaTV_32.apk">version 32 bits</a>. C'est la même appli ; ses mises à jour restent ensuite en 32 bits.</p>
     <p><strong>Vos données restent sur votre téléphone.</strong> AgaTV lit les programmes directement sur les sites des opérateurs et magazines TV : pas de compte, rien n'est envoyé ailleurs.</p>
     <p><strong>Pour mettre à jour</strong>, revenez sur cette page et touchez de nouveau « Télécharger AgaTV » : vos chaînes et vos favoris sont conservés.</p>
   </div>
@@ -100,7 +100,8 @@
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .then(rel => {
       const apk = (rel.assets || []).find(a => a.name.toLowerCase().endsWith(".apk"));
-      const morceaux = [rel.name || "Dernière version"];
+      // « AgaTV 2026.12.03.2231 » → « version 2026.12.03.2231 » : le nom est déjà écrit à côté.
+      const morceaux = [(rel.name || "Dernière version").replace(/^AgaTV\s+/i, "version ")];
       const date = apk ? apk.updated_at : rel.published_at;
       if (date) morceaux.push("du " + new Date(date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }));
       if (apk) morceaux.push(Math.round(apk.size / 1048576) + " Mo");
