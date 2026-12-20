@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgaBibli – la bibliothèque de la maison</title>
+  <meta name="description" content="AgaBibli : parcourez la bibliothèque de livres numériques de la maison sur Android, par auteur, avec les résumés et les couvertures.">
+  <link rel="icon" href="../assets/agabibli.svg">
+  <link rel="stylesheet" href="../assets/style.css?v=3">
+</head>
+<body>
+<main class="page">
+
+  <nav class="fil"><a href="../">← Des trucs et des machins applicatifs</a></nav>
+
+  <!-- En-tête compact : le texte ne dépasse pas la hauteur de l'icône (72 px). -->
+  <style>
+    .entete.compacte { align-items: center; gap: 14px; }
+    .entete.compacte h1 { font-size: 26px; line-height: 1; }
+    .entete.compacte h1 small { display: inline-block; font-size: 12px; line-height: 1.25; font-weight: normal; color: var(--doux); }
+    .entete.compacte p { margin: 0; font-size: 13px; line-height: 1.2; }
+    /* Téléphone : la version passe sous le titre ; en ligne à part entière, elle n'agrandit pas la ligne du titre. */
+    @media (max-width: 520px) { .entete.compacte h1 small { display: block; } }
+  </style>
+  <header class="entete compacte">
+    <img src="../assets/agabibli.svg" alt="Icône d'AgaBibli">
+    <div>
+      <h1>AgaBibli <small>(<span id="version">Dernière version</span>)</small></h1>
+      <p>Première installation ? <a href="../android/">Préparez d'abord votre téléphone</a>.</p>
+    </div>
+  </header>
+
+  <a class="telecharger" href="https://github.com/Dev004H/Agagax-app/releases/download/agabibli/AgaBibli.apk">Télécharger AgaBibli</a>
+
+  <h2>Ce que fait AgaBibli</h2>
+  <ul class="points">
+    <li><strong>Tous les auteurs</strong> de la bibliothèque de la maison, avec leur nombre de livres. Tapez quelques lettres pour retrouver un nom.</li>
+    <li><strong>Les livres d'un auteur</strong> : le titre et la série, avec le numéro du tome. Touchez « Titre » ou « Série » pour trier, et faites glisser les trois petits points pour élargir une colonne.</li>
+    <li><strong>La fiche d'un livre</strong> : sa couverture, son résumé, ses genres, et une pastille « Déjà lu ».</li>
+    <li><strong>La couverture en grand</strong> : touchez-la deux fois, elle prend tout l'écran.</li>
+    <li><strong>Même sans connexion</strong> : ce que vous avez déjà regardé reste dans le téléphone. Pour voir les nouveaux livres, tirez la liste vers le bas, ou choisissez Actualiser dans le menu ☰.</li>
+    <li><strong>Clair ou sombre</strong> : comme votre téléphone, ou selon votre choix dans les Paramètres.</li>
+    <li>Aucune publicité.</li>
+  </ul>
+
+  <h2>En images</h2>
+  <div class="galerie" id="captures">
+    <figure>
+      <img src="captures/01-auteurs.webp" width="540" height="1136" loading="lazy" alt="La liste des auteurs, avec le nombre de livres de chacun">
+      <figcaption><strong>Les auteurs</strong>Touchez un nom pour voir ses livres.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/02-recherche.webp" width="540" height="1136" loading="lazy" alt="La recherche « ver » : trois auteurs trouvés, dont Jules Verne">
+      <figcaption><strong>La recherche</strong>Quelques lettres suffisent.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/03-livres.webp" width="540" height="1136" loading="lazy" alt="Les livres de Jules Verne, avec leur titre et leur série">
+      <figcaption><strong>Les livres</strong>Titre et série, dans l'ordre que vous voulez.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/04-fiche.webp" width="540" height="1136" loading="lazy" alt="La fiche de Vingt mille lieues sous les mers : couverture, pastille Déjà lu, genres et résumé">
+      <figcaption><strong>La fiche</strong>Couverture, genres et résumé.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/05-clair.webp" width="540" height="1136" loading="lazy" alt="La même fiche en thème clair">
+      <figcaption><strong>En clair</strong>La même fiche, avec le thème clair.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Bon à savoir</h2>
+  <div class="carte">
+    <p><strong>Il faut un identifiant et un mot de passe.</strong> AgaBibli ouvre la bibliothèque personnelle de la maison : demandez-les à la personne qui vous a donné cette page. L'appli ne les demande qu'une fois, puis les garde à l'abri dans le téléphone.</p>
+    <p><strong>AgaBibli sert à choisir, pas à lire</strong> : elle montre les livres et leurs résumés, mais ne les ouvre pas.</p>
+    <p><strong>« Hors-ligne » s'affiche en haut de la liste ?</strong> La bibliothèque ne répond pas pour le moment. AgaBibli réessaie toute seule, et ce que vous avez déjà regardé reste visible.</p>
+    <p><strong>Pour mettre à jour</strong>, AgaBibli vous prévient elle-même quand une nouvelle version est publiée : touchez « Mettre à jour », puis confirmez. Cette page ne sert que la première fois.</p>
+  </div>
+
+  <div id="bloc-nouveautes" hidden>
+    <h2>Nouveautés de cette version</h2>
+    <div class="carte nouveautes" id="nouveautes"></div>
+  </div>
+
+  <footer>Des trucs et des machins applicatifs</footer>
+</main>
+
+<script>
+  // Numéro, date et nouveautés de la version en ligne, lus dans la publication GitHub « agabibli ».
+  fetch("https://api.github.com/repos/Dev004H/Agagax-app/releases/tags/agabibli")
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(rel => {
+      const apk = (rel.assets || []).find(a => a.name.toLowerCase().endsWith(".apk"));
+      // « AgaBibli 2026.12.20.1540 » → « v2026.12.20.1540 du 20/12/2026 · 40 Mo » : le nom est déjà écrit à côté.
+      let texte = (rel.name || "Dernière version").replace(/^AgaBibli\s+/i, "v");
+      const date = apk ? apk.updated_at : rel.published_at;
+      if (date) { const d = new Date(date); texte += " du " + d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear(); }
+      if (apk) texte += " · " + Math.round(apk.size / 1048576) + " Mo";
+      document.getElementById("version").textContent = texte;
+      if (rel.body && rel.body.trim()) {
+        document.getElementById("nouveautes").textContent = rel.body.trim();
+        document.getElementById("bloc-nouveautes").hidden = false;
+      }
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
