@@ -21,6 +21,20 @@
     .entete.compacte p { margin: 0; font-size: 13px; line-height: 1.2; }
     /* Téléphone : la version passe sous le titre ; en ligne à part entière, elle n'agrandit pas la ligne du titre. */
     @media (max-width: 520px) { .entete.compacte h1 small { display: block; } }
+
+    /* Exemples : vignettes, deux lignes par photo (effets, puis dessins de Kesako). Sur ordinateur, la section
+       déborde de la colonne du texte pour que dix vignettes tiennent sur une ligne ; sur téléphone, chaque
+       ligne défile de côté. Toucher une vignette ouvre l'image en grand. */
+    .exemples { --large: min(1180px, 100vw - 36px); width: var(--large); margin: 0 0 22px calc((100% - var(--large)) / 2); }
+    main.page h3 { margin-top: 18px; }
+    .exemples .titre-rang { font-size: 13px; color: var(--doux); margin: 6px 0 4px; }
+    .exemples .rang { display: grid; grid-auto-flow: column; grid-auto-columns: 28%; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+    .exemples.large .rang { grid-auto-columns: 42%; }
+    .exemples .rang a { display: block; text-decoration: none; color: var(--doux); font-size: 12px; line-height: 1.25; text-align: center; }
+    .exemples .rang img { display: block; width: 100%; height: auto; margin-bottom: 3px; border-radius: 6px; border: 1px solid var(--bord); }
+    @media (min-width: 700px) {
+      .exemples .rang, .exemples.large .rang { grid-auto-flow: row; grid-template-columns: repeat(10, 1fr); overflow: visible; }
+    }
   </style>
   <header class="entete compacte">
     <img src="../assets/agapalette.svg" alt="Icône d'AgaPalette">
@@ -45,7 +59,7 @@
     <li><strong>Pop art</strong> : une couleur franche par objet, des trames de points et de gros traits noirs, comme une affiche.</li>
     <li><strong>Bande dessinée</strong> : des couleurs adoucies en aplats, un trait d'encre au pinceau, des hachures dans les ombres, un ciel bleu là où la photo est toute blanche, et une case dessinée à main levée.</li>
     <li><strong>Dingodossiers</strong> : la photo redessinée comme une case de vieux journal de bande dessinée humoristique, papier jauni, couleurs passées et gouttes de sueur comprises. Elle est dessinée par Kesako, sur le PC de la maison, en une trentaine de secondes ; seules les adresses email autorisées y ont droit. « Refaire » en demande un autre dessin, jamais tout à fait le même.</li>
-    <li><strong>Cinq autres dessins par Kesako</strong>, de la même façon : <strong>Chibi</strong> (dessin animé japonais tout doux), <strong>Miyazaki</strong> (image de film d'animation peinte à la main), <strong>Manhua</strong> (plume et lavis très pâles, à la chinoise), <strong>Urban Sketchers</strong> (carnet de voyage, plume et aquarelle vive) et <strong>Illustration jeunesse</strong> (gouache et encre légères, comme dans un album pour enfants).</li>
+    <li><strong>Six autres dessins par Kesako</strong>, de la même façon : <strong>Chibi</strong> (dessin animé japonais tout doux), <strong>Miyazaki</strong> (image de film d'animation peinte à la main), <strong>Manhua</strong> (plume et lavis très pâles, à la chinoise), <strong>Urban Sketchers</strong> (carnet de voyage, plume et aquarelle vive), <strong>Illustration jeunesse</strong> (gouache et encre légères, comme dans un album pour enfants) et <strong>Surréaliste IA</strong> (tableau à l'huile façon Dalí : désert au soleil couchant, montres et tiroirs, décor qui fond).</li>
     <li><strong>Dessin Rapide</strong> : cochez cette case dans les Paramètres, et les dessins de Kesako arrivent deux fois plus vite, en une quinzaine de secondes, un peu moins fidèles à la photo.</li>
     <li><strong>Doser l'effet</strong> : une barre va de « Léger » à « Marqué », et le tableau change pendant que vous la faites glisser.</li>
     <li><strong>Regarder de près</strong> : écartez deux doigts ou touchez deux fois l'image pour l'agrandir, puis faites-la glisser. Touchez-la encore deux fois pour la revoir en entier.</li>
@@ -73,62 +87,6 @@
       <figcaption><strong>Plus ou moins marqué</strong>La même aquarelle, barre poussée au maximum.</figcaption>
     </figure>
     <figure>
-      <img src="captures/04-impressionniste.webp" width="540" height="1132" loading="lazy" alt="La même photo en tableau impressionniste, avec des coups de pinceau visibles">
-      <figcaption><strong>Impressionniste</strong>Des coups de pinceau visibles et des couleurs vives.</figcaption>
-    </figure>
-    <figure>
-      <img src="captures/08-pointillisme.webp" width="540" height="1132" loading="lazy" alt="La même photo peinte en petits points de couleur">
-      <figcaption><strong>Pointillisme</strong>Des milliers de petits points de couleur.</figcaption>
-    </figure>
-    <figure>
-      <img src="captures/09-expressionnisme.webp" width="540" height="1132" loading="lazy" alt="La même photo en tableau expressionniste, avec des touches épaisses et un ciel tourmenté">
-      <figcaption><strong>Expressionnisme</strong>Des touches épaisses et des contrastes forts.</figcaption>
-    </figure>
-    <figure>
-      <img src="captures/10-cubisme.webp" width="540" height="1132" loading="lazy" alt="La même photo découpée en facettes brunes et grises">
-      <figcaption><strong>Cubisme</strong>La photo découpée en facettes.</figcaption>
-    </figure>
-    <figure>
-      <img src="captures/11-fauvisme.webp" width="540" height="1132" loading="lazy" alt="La même photo en couleurs éclatantes : ciel rose et turquoise, herbe violette et rouge">
-      <figcaption><strong>Fauvisme</strong>Des couleurs éclatantes, loin du naturel.</figcaption>
-    </figure>
-    <figure>
-      <img src="captures/12-surrealisme.webp" width="540" height="1132" loading="lazy" alt="La même photo sous un ciel de crépuscule où flotte une montre à gousset">
-      <figcaption><strong>Surréalisme</strong>Un ciel de rêve et une montre qui flotte.</figcaption>
-    </figure>
-    <figure>
-      <img src="captures/13-pop-art.webp" width="540" height="1132" loading="lazy" alt="La même photo en jaune, vert et bleu francs, avec des trames de points et des traits noirs">
-      <figcaption><strong>Pop art</strong>Une couleur franche par objet et des trames de points.</figcaption>
-    </figure>
-    <figure>
-      <img src="captures/14-bande-dessinee.webp" width="540" height="1132" loading="lazy" alt="La même photo en case de bande dessinée : couleurs adoucies, contours noirs au pinceau et case bordée à main levée">
-      <figcaption><strong>Bande dessinée</strong>Des aplats, un trait d'encre, une case.</figcaption>
-    </figure>
-    <figure>
-      <img src="captures/15-dingodossiers.webp" width="540" height="1132" loading="lazy" alt="La même photo redessinée par Kesako comme une vieille case de BD : la vache aux yeux ronds sur un papier jauni, en couleurs passées">
-      <figcaption><strong>Dingodossiers</strong>Redessinée par Kesako, comme dans un vieux journal de BD.</figcaption>
-    </figure>
-    <figure>
-      <img src="captures/16-chibi.webp" width="540" height="1132" loading="lazy" alt="La même photo redessinée par Kesako en dessin animé japonais aux couleurs pastel : la vache aux grands yeux brillants, un foulard au cou">
-      <figcaption><strong>Chibi</strong>Un dessin animé japonais tout doux.</figcaption>
-    </figure>
-    <figure>
-      <img src="captures/17-miyazaki.webp" width="540" height="1132" loading="lazy" alt="La même photo redessinée par Kesako comme une image de film d'animation peinte à la main, dans une lumière dorée">
-      <figcaption><strong>Miyazaki</strong>Comme une image de film d'animation.</figcaption>
-    </figure>
-    <figure>
-      <img src="captures/18-manhua.webp" width="540" height="1132" loading="lazy" alt="La même photo redessinée par Kesako à la plume fine, avec des lavis très pâles d'ocre et de vert sur un papier crème">
-      <figcaption><strong>Manhua</strong>Plume et lavis pâles, à la chinoise.</figcaption>
-    </figure>
-    <figure>
-      <img src="captures/19-urban-sketchers.webp" width="540" height="1132" loading="lazy" alt="La même photo redessinée par Kesako sur la double page d'un carnet de voyage, à la plume et à l'aquarelle vive, avec des éclaboussures">
-      <figcaption><strong>Urban Sketchers</strong>Un carnet de voyage, plume et aquarelle.</figcaption>
-    </figure>
-    <figure>
-      <img src="captures/20-illustration-jeunesse.webp" width="540" height="1132" loading="lazy" alt="La même photo redessinée par Kesako en illustration d'album pour enfants : trait d'encre léger et couleurs pastel sur beaucoup de blanc">
-      <figcaption><strong>Illustration jeunesse</strong>Comme dans un album pour enfants.</figcaption>
-    </figure>
-    <figure>
       <img src="captures/06-agrandie.webp" width="540" height="1132" loading="lazy" alt="Le tableau impressionniste agrandi sur la vache : on distingue chaque coup de pinceau">
       <figcaption><strong>De tout près</strong>L'image agrandie, pour voir chaque coup de pinceau.</figcaption>
     </figure>
@@ -141,28 +99,94 @@
     </figure>
   </div>
 
-  <h2>Avec des personnes</h2>
-  <p>Les dessins de Kesako caricaturent les visages : ici, des jeunes mariés dans une rue de Paris, téléphone couché.</p>
-  <!-- Captures couchées, l'une sous l'autre sur téléphone comme sur ordinateur. -->
-  <div class="galerie dialogues" style="grid-auto-flow: row; grid-template-columns: 1fr; overflow: visible">
-    <figure>
-      <img src="captures/21-maries-photo.webp" width="1080" height="486" loading="lazy" alt="Téléphone couché : la photo de deux jeunes mariés qui courent main dans la main dans une rue de Paris, la tour Eiffel au fond">
-      <figcaption><strong>La photo</strong>Photo de Let's Run To The Sun, sur <a href="https://unsplash.com/fr/photos/hy9m2cc9Uk4">Unsplash</a>.</figcaption>
-    </figure>
-    <figure>
-      <img src="captures/22-maries-fauvisme.webp" width="1080" height="486" loading="lazy" alt="La même photo en Fauvisme : la rue en orange, jaune et violet, les mariés en silhouettes colorées">
-      <figcaption><strong>Fauvisme</strong>Peint par le téléphone, en un instant.</figcaption>
-    </figure>
-    <figure>
-      <img src="captures/23-maries-dingodossiers.webp" width="1080" height="486" loading="lazy" alt="La même photo redessinée par Kesako en Dingodossiers : les mariés caricaturés, gros nez et grand rire, dans une vieille case de BD sur papier jauni">
-      <figcaption><strong>Dingodossiers</strong>Redessinée par Kesako : les mariés deviennent des personnages de BD.</figcaption>
-    </figure>
+  <h2>Exemples</h2>
+  <p>Trois photos et ce qu'AgaPalette en fait, barre au milieu. Touchez une image pour la voir en grand. Les dessins de Kesako réinventent un peu la scène, et ne sont jamais tout à fait les mêmes d'une fois à l'autre.</p>
+
+  <h3>La vache</h3>
+  <div class="exemples large">
+    <p class="titre-rang">La photo et les effets peints par le téléphone</p>
+    <div class="rang">
+      <a href="exemples/vache-photo.webp"><img src="exemples/petites/vache-photo.webp" width="240" height="107" loading="lazy" alt="La photo : une vache blanche devant une montagne en automne">Photo</a>
+      <a href="exemples/vache-aquarelle.webp"><img src="exemples/petites/vache-aquarelle.webp" width="240" height="107" loading="lazy" alt="La même photo en Aquarelle">Aquarelle</a>
+      <a href="exemples/vache-impressionniste.webp"><img src="exemples/petites/vache-impressionniste.webp" width="240" height="107" loading="lazy" alt="La même photo en Impressionniste">Impressionniste</a>
+      <a href="exemples/vache-pointillisme.webp"><img src="exemples/petites/vache-pointillisme.webp" width="240" height="107" loading="lazy" alt="La même photo en Pointillisme">Pointillisme</a>
+      <a href="exemples/vache-expressionnisme.webp"><img src="exemples/petites/vache-expressionnisme.webp" width="240" height="107" loading="lazy" alt="La même photo en Expressionnisme">Expressionnisme</a>
+      <a href="exemples/vache-cubisme.webp"><img src="exemples/petites/vache-cubisme.webp" width="240" height="107" loading="lazy" alt="La même photo en Cubisme">Cubisme</a>
+      <a href="exemples/vache-fauvisme.webp"><img src="exemples/petites/vache-fauvisme.webp" width="240" height="107" loading="lazy" alt="La même photo en Fauvisme">Fauvisme</a>
+      <a href="exemples/vache-surrealisme.webp"><img src="exemples/petites/vache-surrealisme.webp" width="240" height="107" loading="lazy" alt="La même photo en Surréalisme">Surréalisme</a>
+      <a href="exemples/vache-pop-art.webp"><img src="exemples/petites/vache-pop-art.webp" width="240" height="107" loading="lazy" alt="La même photo en Pop art">Pop art</a>
+      <a href="exemples/vache-bande-dessinee.webp"><img src="exemples/petites/vache-bande-dessinee.webp" width="240" height="107" loading="lazy" alt="La même photo en Bande dessinée">Bande dessinée</a>
+    </div>
+    <p class="titre-rang">Les dessins de Kesako</p>
+    <div class="rang">
+      <a href="exemples/vache-dingodossiers.webp"><img src="exemples/petites/vache-dingodossiers.webp" width="240" height="106" loading="lazy" alt="La même photo en Dingodossiers">Dingodossiers</a>
+      <a href="exemples/vache-chibi.webp"><img src="exemples/petites/vache-chibi.webp" width="240" height="106" loading="lazy" alt="La même photo en Chibi">Chibi</a>
+      <a href="exemples/vache-miyazaki.webp"><img src="exemples/petites/vache-miyazaki.webp" width="240" height="106" loading="lazy" alt="La même photo en Miyazaki">Miyazaki</a>
+      <a href="exemples/vache-manhua.webp"><img src="exemples/petites/vache-manhua.webp" width="240" height="106" loading="lazy" alt="La même photo en Manhua">Manhua</a>
+      <a href="exemples/vache-urban-sketchers.webp"><img src="exemples/petites/vache-urban-sketchers.webp" width="240" height="106" loading="lazy" alt="La même photo en Urban Sketchers">Urban Sketchers</a>
+      <a href="exemples/vache-illustration-jeunesse.webp"><img src="exemples/petites/vache-illustration-jeunesse.webp" width="240" height="106" loading="lazy" alt="La même photo en Illustration jeunesse">Illustration jeunesse</a>
+      <a href="exemples/vache-surrealiste-ia.webp"><img src="exemples/petites/vache-surrealiste-ia.webp" width="240" height="106" loading="lazy" alt="La même photo en Surréaliste IA">Surréaliste IA</a>
+    </div>
+  </div>
+
+  <h3>Le vélo</h3>
+  <div class="exemples">
+    <p class="titre-rang">La photo et les effets peints par le téléphone</p>
+    <div class="rang">
+      <a href="exemples/velo-photo.webp"><img src="exemples/petites/velo-photo.webp" width="240" height="360" loading="lazy" alt="La photo : un cycliste devant la statue dorée de Jeanne d'Arc, à Paris">Photo</a>
+      <a href="exemples/velo-aquarelle.webp"><img src="exemples/petites/velo-aquarelle.webp" width="240" height="360" loading="lazy" alt="La même photo en Aquarelle">Aquarelle</a>
+      <a href="exemples/velo-impressionniste.webp"><img src="exemples/petites/velo-impressionniste.webp" width="240" height="360" loading="lazy" alt="La même photo en Impressionniste">Impressionniste</a>
+      <a href="exemples/velo-pointillisme.webp"><img src="exemples/petites/velo-pointillisme.webp" width="240" height="360" loading="lazy" alt="La même photo en Pointillisme">Pointillisme</a>
+      <a href="exemples/velo-expressionnisme.webp"><img src="exemples/petites/velo-expressionnisme.webp" width="240" height="360" loading="lazy" alt="La même photo en Expressionnisme">Expressionnisme</a>
+      <a href="exemples/velo-cubisme.webp"><img src="exemples/petites/velo-cubisme.webp" width="240" height="360" loading="lazy" alt="La même photo en Cubisme">Cubisme</a>
+      <a href="exemples/velo-fauvisme.webp"><img src="exemples/petites/velo-fauvisme.webp" width="240" height="360" loading="lazy" alt="La même photo en Fauvisme">Fauvisme</a>
+      <a href="exemples/velo-surrealisme.webp"><img src="exemples/petites/velo-surrealisme.webp" width="240" height="360" loading="lazy" alt="La même photo en Surréalisme">Surréalisme</a>
+      <a href="exemples/velo-pop-art.webp"><img src="exemples/petites/velo-pop-art.webp" width="240" height="360" loading="lazy" alt="La même photo en Pop art">Pop art</a>
+      <a href="exemples/velo-bande-dessinee.webp"><img src="exemples/petites/velo-bande-dessinee.webp" width="240" height="360" loading="lazy" alt="La même photo en Bande dessinée">Bande dessinée</a>
+    </div>
+    <p class="titre-rang">Les dessins de Kesako</p>
+    <div class="rang">
+      <a href="exemples/velo-dingodossiers.webp"><img src="exemples/petites/velo-dingodossiers.webp" width="240" height="360" loading="lazy" alt="La même photo en Dingodossiers">Dingodossiers</a>
+      <a href="exemples/velo-chibi.webp"><img src="exemples/petites/velo-chibi.webp" width="240" height="360" loading="lazy" alt="La même photo en Chibi">Chibi</a>
+      <a href="exemples/velo-miyazaki.webp"><img src="exemples/petites/velo-miyazaki.webp" width="240" height="360" loading="lazy" alt="La même photo en Miyazaki">Miyazaki</a>
+      <a href="exemples/velo-manhua.webp"><img src="exemples/petites/velo-manhua.webp" width="240" height="360" loading="lazy" alt="La même photo en Manhua">Manhua</a>
+      <a href="exemples/velo-urban-sketchers.webp"><img src="exemples/petites/velo-urban-sketchers.webp" width="240" height="360" loading="lazy" alt="La même photo en Urban Sketchers">Urban Sketchers</a>
+      <a href="exemples/velo-illustration-jeunesse.webp"><img src="exemples/petites/velo-illustration-jeunesse.webp" width="240" height="360" loading="lazy" alt="La même photo en Illustration jeunesse">Illustration jeunesse</a>
+      <a href="exemples/velo-surrealiste-ia.webp"><img src="exemples/petites/velo-surrealiste-ia.webp" width="240" height="360" loading="lazy" alt="La même photo en Surréaliste IA">Surréaliste IA</a>
+    </div>
+  </div>
+
+  <h3>Les mariés</h3>
+  <div class="exemples">
+    <p class="titre-rang">La photo et les effets peints par le téléphone · photo de Let's Run To The Sun, sur <a class="credit" href="https://unsplash.com/fr/photos/hy9m2cc9Uk4">Unsplash</a></p>
+    <div class="rang">
+      <a href="exemples/maries-photo.webp"><img src="exemples/petites/maries-photo.webp" width="240" height="160" loading="lazy" alt="La photo : deux jeunes mariés qui courent main dans la main dans une rue de Paris">Photo</a>
+      <a href="exemples/maries-aquarelle.webp"><img src="exemples/petites/maries-aquarelle.webp" width="240" height="160" loading="lazy" alt="La même photo en Aquarelle">Aquarelle</a>
+      <a href="exemples/maries-impressionniste.webp"><img src="exemples/petites/maries-impressionniste.webp" width="240" height="160" loading="lazy" alt="La même photo en Impressionniste">Impressionniste</a>
+      <a href="exemples/maries-pointillisme.webp"><img src="exemples/petites/maries-pointillisme.webp" width="240" height="160" loading="lazy" alt="La même photo en Pointillisme">Pointillisme</a>
+      <a href="exemples/maries-expressionnisme.webp"><img src="exemples/petites/maries-expressionnisme.webp" width="240" height="160" loading="lazy" alt="La même photo en Expressionnisme">Expressionnisme</a>
+      <a href="exemples/maries-cubisme.webp"><img src="exemples/petites/maries-cubisme.webp" width="240" height="160" loading="lazy" alt="La même photo en Cubisme">Cubisme</a>
+      <a href="exemples/maries-fauvisme.webp"><img src="exemples/petites/maries-fauvisme.webp" width="240" height="160" loading="lazy" alt="La même photo en Fauvisme">Fauvisme</a>
+      <a href="exemples/maries-surrealisme.webp"><img src="exemples/petites/maries-surrealisme.webp" width="240" height="160" loading="lazy" alt="La même photo en Surréalisme">Surréalisme</a>
+      <a href="exemples/maries-pop-art.webp"><img src="exemples/petites/maries-pop-art.webp" width="240" height="160" loading="lazy" alt="La même photo en Pop art">Pop art</a>
+      <a href="exemples/maries-bande-dessinee.webp"><img src="exemples/petites/maries-bande-dessinee.webp" width="240" height="160" loading="lazy" alt="La même photo en Bande dessinée">Bande dessinée</a>
+    </div>
+    <p class="titre-rang">Les dessins de Kesako</p>
+    <div class="rang">
+      <a href="exemples/maries-dingodossiers.webp"><img src="exemples/petites/maries-dingodossiers.webp" width="240" height="160" loading="lazy" alt="La même photo en Dingodossiers">Dingodossiers</a>
+      <a href="exemples/maries-chibi.webp"><img src="exemples/petites/maries-chibi.webp" width="240" height="160" loading="lazy" alt="La même photo en Chibi">Chibi</a>
+      <a href="exemples/maries-miyazaki.webp"><img src="exemples/petites/maries-miyazaki.webp" width="240" height="160" loading="lazy" alt="La même photo en Miyazaki">Miyazaki</a>
+      <a href="exemples/maries-manhua.webp"><img src="exemples/petites/maries-manhua.webp" width="240" height="160" loading="lazy" alt="La même photo en Manhua">Manhua</a>
+      <a href="exemples/maries-urban-sketchers.webp"><img src="exemples/petites/maries-urban-sketchers.webp" width="240" height="160" loading="lazy" alt="La même photo en Urban Sketchers">Urban Sketchers</a>
+      <a href="exemples/maries-illustration-jeunesse.webp"><img src="exemples/petites/maries-illustration-jeunesse.webp" width="240" height="160" loading="lazy" alt="La même photo en Illustration jeunesse">Illustration jeunesse</a>
+      <a href="exemples/maries-surrealiste-ia.webp"><img src="exemples/petites/maries-surrealiste-ia.webp" width="240" height="160" loading="lazy" alt="La même photo en Surréaliste IA">Surréaliste IA</a>
+    </div>
   </div>
 
   <h2>Bon à savoir</h2>
   <div class="carte">
     <p><strong>Vos photos restent sur votre téléphone.</strong> Le tableau est peint par le téléphone lui-même : aucune photo n'est envoyée en ligne, sauf si vous la partagez. AgaPalette ne voit que la photo que vous choisissez.</p>
-    <p><strong>Seule exception, les dessins de Kesako</strong> (Dingodossiers, Chibi, Miyazaki, Manhua, Urban Sketchers, Illustration jeunesse) : la photo est envoyée à Kesako, sur le PC de la maison, qui la dessine puis l'efface aussitôt. La première fois, AgaPalette demande votre adresse email, qui doit être autorisée sur Kesako (elle se change dans les Paramètres). Si le PC est éteint, ce dessin n'est pas possible ; les autres effets marchent toujours.</p>
+    <p><strong>Seule exception, les dessins de Kesako</strong> (Dingodossiers, Chibi, Miyazaki, Manhua, Urban Sketchers, Illustration jeunesse, Surréaliste IA) : la photo est envoyée à Kesako, sur le PC de la maison, qui la dessine puis l'efface aussitôt. La première fois, AgaPalette demande votre adresse email, qui doit être autorisée sur Kesako (elle se change dans les Paramètres). Si le PC est éteint, ce dessin n'est pas possible ; les autres effets marchent toujours.</p>
     <p><strong>Votre photo d'origine n'est jamais modifiée</strong> : le tableau est une nouvelle image.</p>
     <p><strong>Pendant que la barre glisse</strong>, l'image est un peu moins nette ; elle redevient fine dès que vous vous arrêtez. Enregistrer une grande photo peut prendre quelques secondes.</p>
     <p><strong>Très agrandie, l'image paraît un peu floue</strong> : l'écran montre un aperçu réduit. Le tableau enregistré d'une grande photo est plus net.</p>
